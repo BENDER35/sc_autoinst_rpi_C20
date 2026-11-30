@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "generatedAt": "2026-11-30T08:27:37+01:00",
+  "targetSystem": "Raspberry Pi OS / Debian ARM (Raspberry Pi)",
+  "sourceSystem": "Perfil ligero para ARM (192.168.1.26)",
+  "defaults": {
+    "reserveGB": 4,
+    "maxBatch": 10
+  },
+  "legend": {
+    "install": "instalar con apt o flatpak",
+    "native": "ya lo aporta el sistema",
+    "manual": "requiere intervencion segun hardware",
+    "skip": "no aplica"
+  },
+  "apps": [
+    {
+      "id": "git",
+      "name": "Git",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Git",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 30,
+      "apt": [
+        "git"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "curl",
+      "name": "curl",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "curl",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 10,
+      "apt": [
+        "curl"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "wget",
+      "name": "wget",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "wget",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 10,
+      "apt": [
+        "wget"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "htop",
+      "name": "htop",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "htop",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "apt": [
+        "htop"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "tmux",
+      "name": "tmux",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "tmux",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "apt": [
+        "tmux"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "vim",
+      "name": "Vim",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Vim",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 20,
+      "apt": [
+        "vim"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "python3",
+      "name": "Python 3",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Python 3",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 120,
+      "apt": [
+        "python3",
+        "python3-pip",
+        "python3-venv"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "build-essential",
+      "name": "Compiladores C/C++",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Compiladores C/C++",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 250,
+      "apt": [
+        "build-essential"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Opcional por espacio."
+    },
+    {
+      "id": "openssh-server",
+      "name": "Servidor SSH",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Servidor SSH",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 15,
+      "apt": [
+        "openssh-server"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": "Puerto recomendado 2240."
+    },
+    {
+      "id": "samba",
+      "name": "Samba (compartir carpetas)",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Samba (compartir carpetas)",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 40,
+      "apt": [
+        "samba",
+        "samba-common-bin"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "rsync",
+      "name": "rsync",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "rsync",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 10,
+      "apt": [
+        "rsync"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "zip",
+      "name": "zip / unzip / 7z",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "zip / unzip / 7z",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 25,
+      "apt": [
+        "zip",
+        "unzip",
+        "p7zip-full"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "neofetch",
+      "name": "Neofetch",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Neofetch",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "apt": [
+        "neofetch"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "fastfetch",
+      "name": "Fastfetch",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Fastfetch",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 8,
+      "apt": [
+        "fastfetch"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": ""
+    },
+    {
+      "id": "lm-sensors",
+      "name": "Sensores de temperatura",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Sensores de temperatura",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 8,
+      "apt": [
+        "lm-sensors"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "pciutils",
+      "name": "pciutils",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "pciutils",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "apt": [
+        "pciutils"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "usbutils",
+      "name": "usbutils",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "usbutils",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "apt": [
+        "usbutils"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "lsof",
+      "name": "lsof",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "lsof",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "apt": [
+        "lsof"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "dnsutils",
+      "name": "dnsutils",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "dnsutils",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 8,
+      "apt": [
+        "dnsutils"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "chromium",
+      "name": "Chromium",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Chromium",
+      "category": "Navegacion",
+      "action": "install",
+      "sizeMB": 350,
+      "apt": [
+        "chromium"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": "Navegador ligero recomendado."
+    },
+    {
+      "id": "firefox-esr",
+      "name": "Firefox ESR",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Firefox ESR",
+      "category": "Navegacion",
+      "action": "install",
+      "sizeMB": 320,
+      "apt": [
+        "firefox-esr"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Alternativa a Chromium."
+    },
+    {
+      "id": "vlc",
+      "name": "VLC",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "VLC",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 250,
+      "apt": [
+        "vlc"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "mpv",
+      "name": "mpv",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "mpv",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 90,
+      "apt": [
+        "mpv"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": "Reproductor por linea de comandos."
+    },
+    {
+      "id": "thunderbird",
+      "name": "Thunderbird",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Thunderbird",
+      "category": "Comunicacion",
+      "action": "install",
+      "sizeMB": 280,
+      "apt": [
+        "thunderbird"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": ""
+    },
+    {
+      "id": "libreoffice-writer",
+      "name": "LibreOffice Writer",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "LibreOffice Writer",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 350,
+      "apt": [
+        "libreoffice-writer"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Opcional: ocupa bastante en microSD."
+    },
+    {
+      "id": "libreoffice-calc",
+      "name": "LibreOffice Calc",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "LibreOffice Calc",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 300,
+      "apt": [
+        "libreoffice-calc"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": ""
+    },
+    {
+      "id": "gimp",
+      "name": "GIMP",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "GIMP",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 400,
+      "apt": [
+        "gimp"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Opcional por espacio."
+    },
+    {
+      "id": "kodi",
+      "name": "Kodi",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Kodi",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 500,
+      "apt": [
+        "kodi"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Centro multimedia; usa --include-optional."
+    },
+    {
+      "id": "retroarch",
+      "name": "RetroArch",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "RetroArch",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 180,
+      "apt": [
+        "retroarch"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Emulacion ligera."
+    },
+    {
+      "id": "qemu-user-static",
+      "name": "QEMU user static",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "QEMU user static",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 90,
+      "apt": [
+        "qemu-user-static"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Util para contenedores ARM."
+    },
+    {
+      "id": "docker.io",
+      "name": "Docker",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Docker",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 450,
+      "apt": [
+        "docker.io"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Requiere --include-optional."
+    },
+    {
+      "id": "wireguard",
+      "name": "WireGuard",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "WireGuard",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 25,
+      "apt": [
+        "wireguard"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": "VPN ligera."
+    },
+    {
+      "id": "fail2ban",
+      "name": "Fail2ban",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Fail2ban",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 20,
+      "apt": [
+        "fail2ban"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": "Protege SSH."
+    },
+    {
+      "id": "ufw",
+      "name": "UFW (firewall)",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "UFW (firewall)",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 15,
+      "apt": [
+        "ufw"
+      ],
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "log2ram",
+      "name": "log2ram",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "log2ram",
+      "category": "Sistema",
+      "action": "manual",
+      "sizeMB": 5,
+      "apt": null,
+      "flatpak": null,
+      "arch": "aarch64",
+      "optional": false,
+      "notes": "Reduce escrituras en la tarjeta SD (instalacion manual)."
+    },
+    {
+      "id": "gpio",
+      "name": "GPIO / i2c-tools",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "GPIO / i2c-tools",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 20,
+      "apt": [
+        "i2c-tools"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Para proyectos electronica."
+    },
+    {
+      "id": "picamera2",
+      "name": "Picamera2",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Picamera2",
+      "category": "Multimedia",
+      "action": "manual",
+      "sizeMB": 30,
+      "apt": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Instalar con apt segun modelo de camara."
+    },
+    {
+      "id": "flatpak-firefox",
+      "name": "Firefox (Flatpak)",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Firefox (Flatpak)",
+      "category": "Navegacion",
+      "action": "install",
+      "sizeMB": 320,
+      "apt": null,
+      "flatpak": "org.mozilla.firefox",
+      "arch": "any",
+      "optional": true,
+      "notes": "Alternativa sandbox a firefox-esr."
+    },
+    {
+      "id": "flatpak-vlc",
+      "name": "VLC (Flatpak)",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "VLC (Flatpak)",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 260,
+      "apt": null,
+      "flatpak": "org.videolan.VLC",
+      "arch": "any",
+      "optional": true,
+      "notes": ""
+    },
+    {
+      "id": "flatpak-kodi",
+      "name": "Kodi (Flatpak)",
+      "origin": "Perfil Raspberry Pi OS",
+      "targetName": "Kodi (Flatpak)",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 520,
+      "apt": null,
+      "flatpak": "org.kodi.Kodi",
+      "arch": "any",
+      "optional": true,
+      "notes": ""
+    }
+  ]
+}

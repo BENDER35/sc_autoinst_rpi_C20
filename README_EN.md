@@ -1,0 +1,62 @@
+# Raspberry Pi autoinstaller (`sc_autoinst_rpi_C20`)
+
+This follows the same structure as the `sc_autoinst_*_C20` autoinstallers, but
+targets a **specific Linux host on the local network**: Raspberry Pi (192.168.1.26).
+installs a light, portable application profile on the Raspberry Pi. The target system is **Raspberry Pi OS / Debian ARM (Raspberry Pi)** and the package manager is
+**APT**, so it works with GNOME, KDE, XFCE, LXQt, sway, i3 or no desktop at all.
+
+**Languages:** [Español](README.md) · [English](README_EN.md) · [Asturianu](README_AST.md)
+
+**Mirrors:** [GitHub](https://github.com/BENDER35/sc_autoinst_rpi_C20) · [GitLab](https://gitlab.com/BENDER_5000/sc_autoinst_rpi_C20) · [Mirror details](docs/MIRROR.md)
+
+---
+
+## What it does
+
+1. **Inventory.** [`inventory-linux.json`](inventory-linux.json) describes
+   Raspberry Pi (aarch64, 192.168.1.26); regenerate it with `tools/inventory_linux.sh`.
+2. **Catalog.** [`app-catalog.json`](app-catalog.json) maps **40 apps** to
+   `apt` packages, Flatpak IDs or manual actions.
+3. **Disk check.** Reads `lsblk`/`df`, shows partitions and free space.
+4. **Verification.** Queries `apt-cache policy` and Flathub before installing.
+5. **Space-aware plan.** Reserves system space and drops what does not fit.
+6. **Batch install.** Uses `apt` and `flatpak`, retrying package by package on failure.
+7. **Reports.** Writes `BASE.json`, `BASE.log` and `BASE.tsv`.
+
+## Requirements
+
+- Raspberry Pi OS / Debian ARM (Raspberry Pi) (any desktop or text mode).
+- `python3` (installed automatically if missing).
+- Internet access to query repositories and Flathub.
+- `sudo` rights to install packages.
+
+## Quick start
+
+```bash
+./autoinstall_rpi.sh --list
+./autoinstall_rpi.sh --dry-run --report test
+./autoinstall_rpi.sh --yes --report install
+./autoinstall_rpi.sh --category Navegacion,Comunicacion --dry-run
+```
+
+| Option | Meaning |
+|---|---|
+| `--volume PATH` | Partition to check (default `/`). |
+| `--reserve-gb N` | GB kept free (15 by default; 4 on the Raspberry Pi). |
+| `--category A,B` | Filter categories. |
+| `--include-optional` | Include large/optional entries. |
+| `--dry-run` | Simulate; install nothing. |
+| `--yes` | No interactive confirmation. |
+| `--strict-space` | Abort if an entry does not fit. |
+| `--enable-nonfree` | Enable Debian `contrib non-free non-free-firmware`. |
+
+Exit codes: `0` ok · `2` install failures / no space · `3` unmet requirement.
+
+## Mirror and release
+
+Bidirectional GitHub ⇄ GitLab sync via GitHub Actions + GitLab CI; see
+[`docs/MIRROR.md`](docs/MIRROR.md). Releases publish a source ZIP on GitHub.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
