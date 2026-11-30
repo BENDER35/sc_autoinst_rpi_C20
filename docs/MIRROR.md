@@ -24,7 +24,7 @@ Este repositorio vive en dos plataformas y se sincroniza automáticamente en
 | Secreto | Dónde | Uso |
 |---|---|---|
 | `GL_TOKEN` y `GITLAB_TOKEN` | Secrets de GitHub Actions | Token de GitLab con permiso de escritura. |
-| `GH_TOKEN` | Variable enmascarada y protegida de GitLab CI | Token de GitHub con ámbitos `repo` y `workflow`. |
+| `GH_TOKEN` | Variable enmascarada de GitLab CI (no protegida, para pipelines de tags) | Token de GitHub con ámbitos `repo` y `workflow`. |
 
 La clave nunca se guarda en el repositorio.
 
@@ -39,10 +39,12 @@ printf '%s' "$GL_TOKEN" | gh secret set GL_TOKEN -R BENDER35/sc_autoinst_rpi_C20
 printf '%s' "$GL_TOKEN" | gh secret set GITLAB_TOKEN -R BENDER35/sc_autoinst_rpi_C20
 
 # GitHub -> GitLab variable (GitLab CI)
-gh auth token | glab variable set GH_TOKEN -R BENDER_5000/sc_autoinst_rpi_C20 \
-  --masked --protected
+gh auth token | glab variable set GH_TOKEN -R BENDER_5000/sc_autoinst_rpi_C20 --masked
 ```
 
+> No uses `--protected`: los tags no se consideran protegidos por defecto y el
+> espejo de etiquetas necesita leer `GH_TOKEN`.
+>
 > `glab auth token` no está disponible en todas las versiones de `glab`; por eso
 > se lee directamente `$HOME/.config/glab-cli/config.yml`.
 
@@ -77,9 +79,9 @@ git ls-remote https://github.com/BENDER35/sc_autoinst_rpi_C20.git refs/heads/mai
 - [x] Repositorios creados en GitHub y GitLab
 - [x] Secrets `GL_TOKEN` y `GITLAB_TOKEN` configurados en GitHub Actions
 - [x] Variable `GH_TOKEN` configurada en GitLab CI
-- [ ] Push de prueba GitHub → GitLab
-- [ ] Push de prueba GitLab → GitHub
-- [ ] Hashes finales iguales en `main`
+- [x] Push de prueba GitHub → GitLab
+- [x] Push de prueba GitLab → GitHub
+- [x] Hashes finales iguales en `main`
 
 ## Recuperación
 
