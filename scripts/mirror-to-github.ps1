@@ -23,5 +23,5 @@ foreach ($ref in $refs) {
 if ($specs.Count -eq 0) { throw "No se encontraron ramas en origin" }
 $specs += 'refs/tags/*:refs/tags/*'
 
-git -c credential.helper= push --force --prune gitlab-mirror @specs
+git -c credential.helper= push --prune gitlab-mirror @specs
 Write-Host "[ok] espejo GitLab -> GitHub actualizado"
