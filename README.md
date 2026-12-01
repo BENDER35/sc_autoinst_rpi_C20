@@ -122,3 +122,19 @@ MIT. Consulta [`LICENSE`](LICENSE).
 - **WSL2:** `wsl --install` y ejecuta los scripts `.sh` como en Linux.
 - **PowerShell nativo:** los scripts de espejo tienen versión `.ps1` en `scripts/`.
 - **Termux:** usa los scripts con sufijo `.termux.sh` desde F-Droid.
+
+
+## Versión Windows (.NET)
+
+El espejo también está implementado en C#/.NET 10 en `dotnet/MirrorNet`:
+
+```powershell
+cd dotnet\MirrorNet
+dotnet publish -c Release -r win-x64 --self-contained false
+$env:GITLAB_TOKEN = "tu-token-de-gitlab"
+.\bin\Release\net10.0\win-x64\publish\MirrorNet.exe --to=gitlab
+$env:GH_TOKEN = "tu-token-de-github"
+.\bin\Release\net10.0\win-x64\publish\MirrorNet.exe --to=github
+```
+
+Los repositorios de destino ya vienen configurados en `mirror.json`; también puedes indicarlos con `--repo=owner/name.git`.

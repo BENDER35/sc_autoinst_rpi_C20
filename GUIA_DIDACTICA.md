@@ -73,3 +73,11 @@ para aislar el error. Los informes `instalacion.json/.log/.tsv` dejan constancia
 2. Filtra por `--category Redes` y compara los informes.
 3. Añade una entrada al catálogo y valida con `verify_catalog.py`.
 4. Regenera el inventario en el equipo real y vuelve a ejecutar `--dry-run`.
+
+
+## Apéndice: versión Windows (.NET)
+
+1. Instala el SDK de .NET 10 y abre PowerShell en `dotnet/MirrorNet`.
+2. Compila con `dotnet publish -c Release -r win-x64 --self-contained false`.
+3. Define `GITLAB_TOKEN` o `GH_TOKEN` y ejecuta `MirrorNet.exe --to=gitlab` o `--to=github`.
+4. El programa comprueba cada código de salida de `git` y avisa si falla algo.
