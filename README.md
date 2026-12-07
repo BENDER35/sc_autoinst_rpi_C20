@@ -1,4 +1,9 @@
-# Autoinstalador Raspberry Pi (`sc_autoinst_rpi_C20`)
+# Mirror Status
+- GitHub: https://github.com/BENDER35/sc_autoinst_rpi_C20
+- GitLab: https://gitlab.com/BENDER_5000/sc_autoinst_rpi_C20
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 Replica la estructura de los autoinstaladores `sc_autoinst_*_C20`, pero aplicada
 a un **equipo Linux concreto de la red local**: Raspberry Pi (192.168.1.26).
@@ -138,3 +143,18 @@ $env:GH_TOKEN = "tu-token-de-github"
 ```
 
 Los repositorios de destino ya vienen configurados en `mirror.json`; también puedes indicarlos con `--repo=owner/name.git`.
+
+
+## Uso en Android
+
+- **Termux (recomendado):** instala Termux desde F-Droid y ejecuta `pkg update && pkg install git openssh`; después clona el repositorio con `git clone <url>`.
+- **Scripts de espejo para Termux:** están en `scripts/` con el sufijo `.termux.sh`:
+
+```bash
+export GITLAB_TOKEN="tu-token-de-gitlab"
+./scripts/mirror-to-gitlab.termux.sh
+export GH_TOKEN="tu-token-de-github"
+./scripts/mirror-to-github.termux.sh
+```
+
+- Los scripts `.sh` originales también funcionan en Termux. Si alguna herramienta requiere escritorio, usa `proot-distro install ubuntu`.
